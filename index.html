@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>HR Test</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<h2>اختبار الاتصال بـ Supabase</h2>
+<button onclick="test()">اختبار</button>
+
+<script>
+const supabase = supabase.createClient(
+  https://fkolgwnbklcdosbkcxhr.supabase.co
+  sb_publishable_-nQIwVP2JERbjqtqBLPAeQ_nDFjQ6-B
+);
+
+async function test(){
+  const { data, error } = await supabase
+    .from('users')
+    .select('*');
+
+  if(error){
+    alert("خطأ: " + error.message);
+  } else {
+    alert("الاتصال شغال ✔️");
+  }
+}
+</script>
+
+</body>
+</html>
